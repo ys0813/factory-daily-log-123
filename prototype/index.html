@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Factory Daily Log</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <h1>Factory Daily Log</h1>
+    <main>
+      <section>
+        <h2>New record</h2>
+        <label>Operator ID
+          <input id="op">
+        </label>
+
+        <label>
+          Machine
+          <select id="mc">
+            <option>M01</option>
+            <option>M02</option>
+            <option>M03</option>
+          </select>
+        </label>
+
+        <fieldset id="type">
+          <legend>What happened?</legend>
+          <label><input type="radio" name="type" value="out" checked>Output</label>
+          <label><input type="radio" name="type" value="down">Stopped</label>
+          <label><input type="radio" name="type" value="run">Running again</label>
+        </fieldset>
+
+        <label id="qtyL">Good quantity<input id="qty" type="number" min="0" inputmode="numeric"></label>
+        <label id="rejL">Reject quantity<input id="rej" type="number" min="0" value="0" inputmode="numeric"></label>
+        <label id="whyL" hidden>Reason<select id="why"><option>Breakdown</option><option>No material</option><option>Changeover</option><option>Quality issue</option></select></label>
+        <button id="save">Save record</button>
+        <p id="msg" role="status"></p>
+      </section>
+
+      <div>
+        <div class="cards">
+          <div>
+            <span>Good output</span>
+            <b id="good">0</b>
+          </div>
+          <div>
+            <span>Reject rate</span>
+            <b id="rate">0%</b>
+          </div>
+          <div>
+            <span>Downtime (min)</span>
+            <b id="mins">0</b>
+          </div>
+          <div>
+            <span>Machines stopped</span>
+            <b id="count">0</b>
+          </div>
+        </div>
+
+        <section>
+          <h2>Machine status</h2>
+          <div id="status"></div>
+        </section>
+
+        <section>
+          <h2>Downtime by reason today</h2>
+          <div id="chart"></div>
+        </section>
+
+        <section>
+          <h2>Today’s records</h2>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Machine</th>
+                  <th>Details</th>
+                  <th>Operator</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+
+          <button id="csv">Download all records (CSV)</button>
+        </section>
+      </div>
+    </main>
+
+  <script src="app.js"></script>
+  </body>
+</html>

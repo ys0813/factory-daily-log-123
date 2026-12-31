@@ -1,0 +1,236 @@
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 40rem;
+  padding: 1.5rem 1rem;
+  font:
+    16px/1.5 system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  background: #f5f4f0;
+  color: #1f2421;
+}
+
+h1 {
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin: 0 0 1rem;
+}
+
+.note {
+  color: #646b66;
+  margin: 0.25rem 0 1.5rem;
+}
+
+section {
+  background: #fff;
+  border: 1px solid #dcdad3;
+  border-radius: 16px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.9rem;
+  font-weight: 500;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  color: #1f2421;
+}
+
+input:not([type="radio"]),
+select {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.8rem;
+  background: #f5f4f0;
+  border: 1px solid #dcdad3;
+  border-radius: 10px;
+}
+
+fieldset {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  border: 0;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+legend {
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+fieldset label {
+  margin: 0;
+  padding: 0.8rem 0.25rem;
+  text-align: center;
+  border: 1px solid #dcdad3;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+fieldset input {
+  position: absolute;
+  opacity: 0;
+}
+
+fieldset label:has(:checked) {
+  background: #1f6f50;
+  border-color: #1f6f50;
+  color: #fff;
+}
+
+fieldset label:has(:focus-visible),
+button:focus-visible {
+  outline: 3px solid #1f2421;
+  outline-offset: 2px;
+}
+
+button {
+  width: 100%;
+  padding: 0.9rem;
+  border: 0;
+  border-radius: 10px;
+  background: #1f6f50;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#msg {
+  margin: 0.75rem 0 0;
+  min-height: 1.5em;
+  text-align: center;
+}
+
+#status {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+#status div {
+  padding: 0.8rem 0.25rem;
+  text-align: center;
+  border-radius: 10px;
+  background: #f5f4f0;
+  border-top: 5px solid #1f6f50;
+}
+
+#status div.down {
+  border-color: #c0392b;
+  color: #c0392b;
+  font-weight: 600;
+}
+
+#totals {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 0;
+}
+
+.scroll {
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.55rem 0.4rem;
+  border-bottom: 1px solid #dcdad3;
+}
+
+th {
+  color: #646b66;
+  font-weight: 500;
+}
+
+#csv {
+  background: transparent;
+  color: #1f2421;
+  border: 1px solid #dcdad3;
+}
+
+body {
+  max-width: 70rem;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.cards div {
+  background: #fff;
+  border: 1px solid #dcdad3;
+  border-radius: 14px;
+  padding: 0.8rem;
+}
+
+.cards span {
+  display: block;
+  color: #646b66;
+  font-size: 0.8rem;
+}
+
+.cards b {
+  font-size: 1.8rem;
+}
+
+.bar {
+  margin-bottom: 0.7rem;
+}
+
+.bar i {
+  display: block;
+  height: 0.6rem;
+  margin-top: 0.25rem;
+  border-radius: 6px;
+  background: #c0392b;
+}
+
+@media (max-width: 52rem) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
